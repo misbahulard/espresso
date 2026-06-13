@@ -1,0 +1,11 @@
+Package: espresso-awake
+Version: 0.1.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Misbahul Ardani <misbahulard@gmail.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gnome-shell-extension-appindicator
+Description: Keep your Linux desktop awake
+ Espresso prevents automatic sleep and suspend while still allowing screen
+ blanking and session lock. It includes timer presets, custom timers, and an
+ Ubuntu/GNOME tray-style StatusNotifierItem indicator.

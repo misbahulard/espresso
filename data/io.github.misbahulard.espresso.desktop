@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Espresso
+Comment=Keep your Linux desktop awake
+Exec=espresso
+Icon=io.github.misbahulard.espresso
+Terminal=false
+Categories=Utility;GTK;
+Keywords=awake;sleep;suspend;caffeine;timer;
+StartupNotify=true
+X-GNOME-UsesNotifications=true

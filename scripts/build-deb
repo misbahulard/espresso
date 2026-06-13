@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$ROOT_DIR"
+VERSION=$(python3 - <<'PY'
+import tomllib
+from pathlib import Path
+
+data = tomllib.loads(Path("pyproject.toml").read_text())
+print(data["project"]["version"])
+PY
+)
+PACKAGE=espresso-awake
+BUILD_ROOT="$ROOT_DIR/dist/deb/${PACKAGE}_${VERSION}_all"
+
+rm -rf "$BUILD_ROOT"
+install -d "$BUILD_ROOT/DEBIAN"
+install -d "$BUILD_ROOT/usr/bin"
+install -d "$BUILD_ROOT/usr/lib/espresso"
+install -d "$BUILD_ROOT/usr/share/applications"
+install -d "$BUILD_ROOT/usr/share/metainfo"
+install -d "$BUILD_ROOT/usr/share/icons/hicolor/scalable/apps"
+
+install -m 0644 "$ROOT_DIR/packaging/debian/control" "$BUILD_ROOT/DEBIAN/control"
+cp -R "$ROOT_DIR/espresso" "$BUILD_ROOT/usr/lib/espresso/espresso"
+rm -rf "$BUILD_ROOT/usr/lib/espresso/espresso/__pycache__"
+install -m 0644 "$ROOT_DIR/data/io.github.misbahulard.espresso.desktop" "$BUILD_ROOT/usr/share/applications/io.github.misbahulard.espresso.desktop"
+install -m 0644 "$ROOT_DIR/data/io.github.misbahulard.espresso.metainfo.xml" "$BUILD_ROOT/usr/share/metainfo/io.github.misbahulard.espresso.metainfo.xml"
+install -m 0644 "$ROOT_DIR/data/icons/hicolor/scalable/apps/io.github.misbahulard.espresso.svg" "$BUILD_ROOT/usr/share/icons/hicolor/scalable/apps/io.github.misbahulard.espresso.svg"
+install -m 0644 "$ROOT_DIR/data/icons/hicolor/scalable/apps/io.github.misbahulard.espresso-tray.svg" "$BUILD_ROOT/usr/share/icons/hicolor/scalable/apps/io.github.misbahulard.espresso-tray.svg"
+
+cat > "$BUILD_ROOT/usr/bin/espresso" <<'SH'
+#!/bin/sh
+PYTHONPATH=/usr/lib/espresso exec python3 -m espresso.app "$@"
+SH
+chmod 0755 "$BUILD_ROOT/usr/bin/espresso"
+
+find "$BUILD_ROOT" -type d -exec chmod 0755 {} +
+find "$BUILD_ROOT/usr/lib/espresso" -type f -exec chmod 0644 {} +
+
+dpkg-deb --build --root-owner-group "$BUILD_ROOT" "$ROOT_DIR/dist/${PACKAGE}_${VERSION}_all.deb"
+
+printf 'Built %s\n' "$ROOT_DIR/dist/${PACKAGE}_${VERSION}_all.deb"

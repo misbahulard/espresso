@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.misbahulard.espresso</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Espresso</name>
+  <summary>Keep your Linux desktop awake</summary>
+  <developer id="io.github.misbahulard">
+    <name>Misbahulard</name>
+  </developer>
+  <url type="homepage">https://github.com/misbahulard/espresso</url>
+  <description>
+    <p>
+      Espresso prevents automatic sleep and suspend while still allowing the screen to turn off and the session to lock normally.
+    </p>
+    <p>
+      It supports indefinite keep-awake mode, timer presets, custom minute timers, and Ubuntu/GNOME tray-style background operation.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.misbahulard.espresso.desktop</launchable>
+  <provides>
+    <binary>espresso</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="0.1.0" date="2026-06-13" />
+  </releases>
+</component>
